@@ -174,13 +174,15 @@ add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),money=n=>'$'+n.t
 long=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
 // EDIT HERE: taken nights as [first night, check out day], nightly rates, cleaning fee
 const TAKEN=[[D(2026,12,24),D(2027,1,2)],[D(2027,1,8),D(2027,1,10)],[D(2027,1,15),D(2027,1,18)],[D(2027,1,23),D(2027,1,24)],[D(2027,1,25),D(2027,1,27)],[D(2027,2,5),D(2027,2,8)],[D(2027,2,14),D(2027,2,16)],[D(2027,2,19),D(2027,2,21)],[D(2027,2,26),D(2027,2,28)],[D(2027,4,22),D(2027,4,24)],[D(2027,6,5),D(2027,6,6)],[D(2027,6,25),D(2027,6,27)]];
-const WEEKNIGHT=728,CLEANING=200,RATES_END=D(2027,12,1),LAST=D(2027,11,1);
+// RAISE lifts every nightly rate below; 1.15 = 15% over the Dec 26, 2026 rates
+const RAISE=1.15,WEEKNIGHT=728,CLEANING=200,RATES_END=D(2027,12,1),LAST=D(2027,11,1);
 const SPECIAL={20270102:1200,20270103:979,20270402:728,20270409:728,20270416:728,20270430:728,20270702:914,20270703:914,20270704:914,20270705:914,20270619:879};
 const busy=new Set();for(const[a,b]of TAKEN)for(let d=a;d<b;d=add(d,1))busy.add(key(d));
 const now=new Date(),today=D(now.getFullYear(),now.getMonth()+1,now.getDate());
-const rate=d=>{if(d>=RATES_END)return null;const k=key(d),w=d.getDay(),m=d.getMonth()+1;if(SPECIAL[k])return SPECIAL[k];
+const base=d=>{if(d>=RATES_END)return null;const k=key(d),w=d.getDay(),m=d.getMonth()+1;if(SPECIAL[k])return SPECIAL[k];
  if(w===4)return k<20270416?899:WEEKNIGHT;if(w!==5&&w!==6)return WEEKNIGHT;
  return m<4?999:m===4?879:m<7?869:m===7?992:919};
+const rate=d=>{const r=base(d);return r?Math.round(r*RAISE):null};
 let first=D(2027,1,1);if(today>first)first=D(today.getFullYear(),today.getMonth()+1,1);
 let cur=first,a=null,b=null;
 const clear=(x,y)=>{for(let d=x;d<y;d=add(d,1))if(busy.has(key(d)))return false;return true};
