@@ -173,41 +173,21 @@ dl{margin:22px 0 0;display:grid;gap:16px}dt{font:700 21px "Zilla Slab",serif;col
 <div><dt>Fall</dt><dd>Wineries, breweries, horseback riding, and quiet weekends on the hill.</dd></div></dl></div></div></section>
 
 <style>
-.book{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;margin-top:24px;align-items:start}
-.top{display:flex;align-items:center;gap:8px;margin-bottom:8px}.top h3{flex:1;text-align:center}
-.top button{width:48px;height:48px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}.top button:disabled{opacity:.35;cursor:default}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.cal small{font-size:13px;color:var(--soft);padding:6px 0}
-.cal button{min-height:58px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:600 16px Figtree,sans-serif;padding:2px 0;cursor:pointer}
-.cal button span{display:block;font-size:13px;font-weight:400;color:var(--soft)}
-.cal button:hover:not(:disabled){border-color:var(--log);box-shadow:inset 0 0 0 1px var(--log)}
-.cal .off{background:var(--snow);color:var(--soft);text-decoration:line-through;border-color:transparent;cursor:default}
-.cal .mid{background:color-mix(in srgb,var(--log) 32%,var(--bg))}.cal .mid span{color:inherit}
-.cal .end{background:var(--log);color:var(--logink);border-color:var(--log)}.cal .end span{color:inherit}
-.note{font-size:14px;color:var(--soft);margin-top:12px}
-.ask{background:var(--snow);padding:clamp(18px,2.4vw,28px);border-radius:6px}
-.ask label{display:block;font-weight:600;margin-top:14px}
-.ask input,.ask select,.ask textarea{width:100%;min-height:46px;margin-top:4px;padding:10px 12px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);font:16px Figtree,sans-serif}
-#sum{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:12px 0 0}#sum b{font-size:20px}
-.ask .btn{width:100%;margin-top:18px}#done{margin-top:18px}#done p+p{margin-top:8px}#msg{min-height:190px}
-.links{display:flex;flex-wrap:wrap;gap:4px 20px}.links a{color:inherit;font-weight:600;padding:10px 0}
-@media(max-width:860px){.book{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.cal{gap:2px}.cal button span{font-size:13px;letter-spacing:-.04em}}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);gap:32px 64px;margin-top:24px;align-items:start}
+.book ol{margin:0;padding:0;list-style:none;display:grid;gap:22px;counter-reset:s}.book li{padding-left:56px;position:relative;counter-increment:s}
+.book li::before{content:counter(s);position:absolute;left:0;top:2px;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.book li h3{margin-bottom:4px}.book li:last-child{padding-left:0;padding-top:22px;border-top:1px solid var(--line)}.book li:last-child::before{content:none}.book li p{color:var(--soft)}
+.bookbox{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;min-height:520px}.bookbox noscript{display:block;padding:20px}
+.note{font-size:14px;color:var(--soft);margin-top:24px}.note a{color:inherit}
+@media(max-width:860px){.book{grid-template-columns:minmax(0,1fr)}.bookbox{order:-1;padding:6px}}
 </style>
-<section class="band" id="dates"><div class="in"><h2>Pick your dates</h2><div class="book">
-<div><div class="top"><button id="prev" aria-label="Previous month">‹</button><h3 id="mon" aria-live="polite"></h3><button id="next" aria-label="Next month">›</button></div>
-<div class="cal" id="cal"></div>
-<p class="note">Tap your check in day, then your check out day. Crossed out nights are taken. Open dates and nightly rates are from December 26, 2026. Nothing is booked or charged here; Brian confirms every request.</p></div>
-<form class="ask" id="ask"><h3 id="pick">Choose a check in day</h3><div id="sum"></div>
-<label for="guests">Guests</label><select id="guests"></select>
-<label for="who">Your name</label><input id="who" autocomplete="name" required>
-<label for="reach">Email or phone</label><input id="reach" required>
-<label for="extra">Anything we should know?</label><input id="extra" placeholder="Wedding, golf trip, arrival time">
-<button class="btn" type="submit">Write my request</button>
-<div id="done" hidden><p>Your request is ready. Tap Text or Email to send it to Brian, or copy it. He'll confirm the dates, the total, and how to pay.</p>
-<label for="msg">Your message</label><textarea id="msg"></textarea>
-<button class="btn" type="button" id="copy">Copy message</button>
-<div class="links"><a id="sms" href="#dates">Text 973.580.9123</a><a id="mail" href="#dates">Email brian@faircloughenterprises.com</a></div></div></form>
+<section class="band" id="dates"><div class="in"><h2>Pick your dates and book</h2><div class="book">
+<div><ol><li><h3>Choose your nights</h3><p>The calendar is live, and crossed out nights are taken. Tap your check in and check out days to see the price before tax, with cleaning included.</p></li>
+<li><h3>Send your request</h3><p>Pay by card through Hospitable’s secure checkout. Taxes show there before you confirm.</p></li>
+<li><h3>Get your answer</h3><p>Brian answers within 24 hours. The dates are yours once he accepts.</p></li>
+<li><h3>Change of plans?</h3><p>Full refund up to 30 days before check in, and half back up to 7 days before. After that, stays are not refundable.</p></li></ol>
+<p class="note">Trouble with the calendar? <a href="https://booking.hospitable.com/widget/a39191fe-67e6-42c0-a5bc-81fa4cdcf144/2590602">Open it in its own page</a>.</p></div>
+<div class="bookbox"><script src="https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js" data-site-uuid="a39191fe-67e6-42c0-a5bc-81fa4cdcf144" data-property-id="2590602" data-theme="multi"></script></div>
 </div></div></section>
 
 <style>
@@ -221,7 +201,7 @@ footer{position:relative;background:#0a0705;color:#fff}footer div{padding:24px m
 <div><h3>Guests</h3><p>Eight guests at most. This is strictly enforced.</p></div>
 <div><h3>Quiet hours</h3><p>Quiet after 9:00 PM, including the patio and hot tub. This is strictly enforced.</p></div>
 <div><h3>Laundry and heat</h3><p>Washer and dryer in the house, with central heating and cooling.</p></div>
-<div><h3>Booking</h3><p>Your dates are held only once Brian confirms and you sign the rental agreement.</p></div>
+<div><h3>Booking</h3><p>Your dates are yours once Brian accepts the request. Full refund up to 30 days before check in, half back up to 7 days before.</p></div>
 </div></div></section>
 <style>.faq{max-width:900px}.faq details{border-top:1px solid var(--line);padding:4px 0}.faq details:last-of-type{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font:700 20px "Zilla Slab",serif;padding:14px 0}.faq details p{padding-bottom:16px;color:var(--soft)}</style>
 <section class="band"><div class="in faq"><h2 style="margin-bottom:20px">Questions people ask</h2>
@@ -235,51 +215,7 @@ footer{position:relative;background:#0a0705;color:#fff}footer div{padding:24px m
 
 <script>
 {
-const $=i=>document.getElementById(i),D=(y,m,d)=>new Date(y,m-1,d),key=d=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate(),
-add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),money=n=>'$'+n.toLocaleString('en-US'),
-long=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
-// EDIT HERE: taken nights as [first night, check out day], nightly rates, cleaning fee
-const TAKEN=[[D(2026,12,24),D(2027,1,2)],[D(2027,1,8),D(2027,1,10)],[D(2027,1,15),D(2027,1,18)],[D(2027,1,23),D(2027,1,24)],[D(2027,1,25),D(2027,1,27)],[D(2027,2,5),D(2027,2,8)],[D(2027,2,14),D(2027,2,16)],[D(2027,2,19),D(2027,2,21)],[D(2027,2,26),D(2027,2,28)],[D(2027,4,22),D(2027,4,24)],[D(2027,6,5),D(2027,6,6)],[D(2027,6,25),D(2027,6,27)]];
-// RAISE lifts every nightly rate below; 1.15 = 15% over the Dec 26, 2026 rates
-const RAISE=1.15,WEEKNIGHT=728,CLEANING=200,RATES_END=D(2027,12,1),LAST=D(2027,11,1);
-const SPECIAL={20270102:1200,20270103:979,20270402:728,20270409:728,20270416:728,20270430:728,20270702:914,20270703:914,20270704:914,20270705:914,20270619:879};
-const busy=new Set();for(const[a,b]of TAKEN)for(let d=a;d<b;d=add(d,1))busy.add(key(d));
-const now=new Date(),today=D(now.getFullYear(),now.getMonth()+1,now.getDate());
-const base=d=>{if(d>=RATES_END)return null;const k=key(d),w=d.getDay(),m=d.getMonth()+1;if(SPECIAL[k])return SPECIAL[k];
- if(w===4)return k<20270416?899:WEEKNIGHT;if(w!==5&&w!==6)return WEEKNIGHT;
- return m<4?999:m===4?879:m<7?869:m===7?992:919};
-const rate=d=>{const r=base(d);return r?Math.round(r*RAISE):null};
-let first=D(2027,1,1);if(today>first)first=D(today.getFullYear(),today.getMonth()+1,1);
-let cur=first,a=null,b=null;
-const clear=(x,y)=>{for(let d=x;d<y;d=add(d,1))if(busy.has(key(d)))return false;return true};
-function draw(){
- $('mon').textContent=cur.toLocaleDateString('en-US',{month:'long',year:'numeric'});
- $('prev').disabled=cur<=first;$('next').disabled=cur>=LAST;
- let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<small>${x}</small>`).join('')+'<i></i>'.repeat(cur.getDay());
- for(let d=cur;d.getMonth()===cur.getMonth();d=add(d,1)){
-  const t=busy.has(key(d)),out=a&&!b&&d>a&&clear(a,d),off=d<today||(t&&!out&&!(b&&+d===+b)),r=rate(d);
-  const c=off?'off':(a&&+d===+a)||(b&&+d===+b)?'end':a&&b&&d>a&&d<b?'mid':'';
-  h+=`<button type="button" class="${c}" data-k="${key(d)}" ${off?'disabled':''} aria-label="${long(d)}${off?', not available':t?', check out only':''}">${d.getDate()}<span>${off?'&nbsp;':t?'out':r?money(r):'ask'}</span></button>`}
- $('cal').innerHTML=h;
- const n=a&&b?Math.round((b-a)/864e5):0;
- $('pick').textContent=!a?'Choose a check in day':!b?`Check in ${long(a)}. Now pick check out.`:`${long(a)} to ${long(b)}`;
- let s='';if(n){let sum=0,ask=false;for(let d=a;d<b;d=add(d,1)){const r=rate(d);r?sum+=r:ask=true}
-  s=ask?`<span>${n} ${n>1?'nights':'night'}</span><span>Brian will quote it</span>`:`<span>${n} ${n>1?'nights':'night'}</span><span>${money(sum)}</span><span>Cleaning</span><span>${money(CLEANING)}</span><b>Estimate before tax</b><b>${money(sum+CLEANING)}</b>`;
-  if(n===1&&[5,6].includes(a.getDay()))s+='<span style="grid-column:1/-1">Weekends usually need two nights. You can still ask.</span>'}
- $('sum').innerHTML=s;
-}
-$('cal').onclick=e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const k=+t.dataset.k,d=D(k/1e4|0,(k/100|0)%100,k%100);
- if(a&&!b&&d>a&&clear(a,d))b=d;else if(!busy.has(k)){a=d;b=null}$('done').hidden=true;draw()};
-$('prev').onclick=()=>{cur=D(cur.getFullYear(),cur.getMonth(),1);draw()};
-$('next').onclick=()=>{cur=D(cur.getFullYear(),cur.getMonth()+2,1);draw()};
-$('guests').innerHTML=[...Array(8)].map((_,i)=>`<option${i===7?' selected':''}>${i+1}</option>`).join('');
-$('ask').onsubmit=e=>{e.preventDefault();if(!b){$('pick').textContent='Pick your check in and check out days first';$('dates').scrollIntoView();return}
- const est=[...$('sum').querySelectorAll('b')].map(x=>x.textContent).join(': ');
- $('msg').value=`Hi Brian, I'd like to stay at Great Gorge Lodge.\n\nCheck in: ${long(a)}\nCheck out: ${long(b)}\nGuests: ${$('guests').value}\n${est?est+'\n':''}Name: ${$('who').value}\nReach me at: ${$('reach').value}${$('extra').value?'\nNote: '+$('extra').value:''}`;
- $('done').hidden=false;$('copy').textContent='Copy message';link()};
-function link(){const m=encodeURIComponent($('msg').value);$('sms').href='sms:+19735809123?&body='+m;$('mail').href='mailto:brian@faircloughenterprises.com?subject='+encodeURIComponent('Stay request, Great Gorge Lodge')+'&body='+m}
-$('msg').oninput=link;
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('copy').textContent='Copied'}catch{$('msg').focus();$('msg').select();$('copy').textContent='Selected. Press copy.'}};
+const $=i=>document.getElementById(i);
 const film=$('film'),sc=[...film.querySelectorAll('.scene')],still=matchMedia('(prefers-reduced-motion:reduce)').matches,lim=x=>Math.max(0,Math.min(1,x));
 let seen=true;
 function fly(e,p){const m=$('air'),w=e.clientWidth,g=e.clientHeight,n=m.naturalWidth,q=m.naturalHeight;if(!n)return;
@@ -299,6 +235,5 @@ if(!still){const c=$('snow'),x=c.getContext('2d');let W,H,run=false,last=0;
   requestAnimationFrame(tick)};
  const go=()=>{if(!run&&seen&&!document.hidden){run=true;last=performance.now();requestAnimationFrame(tick)}};
  const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()});io.observe(film);document.addEventListener('visibilitychange',go);go()}
-draw();
 }
 </script></body></html>
