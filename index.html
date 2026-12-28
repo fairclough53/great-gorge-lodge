@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://greatgorgelodge.com/">
 <meta property="og:title" content="Great Gorge Lodge"><meta property="og:description" content="Ski out the door in winter, golf minutes away in summer. Private log house, sleeps 8.">
 <meta property="og:image" content="https://greatgorgelodge.com/share.jpg"><meta property="og:url" content="https://greatgorgelodge.com/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.svg?2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VacationRental","identifier":"great-gorge-lodge","name":"Great Gorge Lodge","url":"https://greatgorgelodge.com/","image":["https://greatgorgelodge.com/aerial.jpg","https://greatgorgelodge.com/hero.jpg","https://greatgorgelodge.com/windows.jpg","https://greatgorgelodge.com/night.jpg"],"address":{"@type":"PostalAddress","addressLocality":"Vernon Township","addressRegion":"NJ","postalCode":"07462","addressCountry":"US"},"checkinTime":"13:00","checkoutTime":"10:00","containsPlace":{"@type":"Accommodation","occupancy":{"@type":"QuantitativeValue","maxValue":8},"numberOfBedrooms":3}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&display=swap">
 <style>
@@ -34,27 +34,29 @@ header{position:relative;height:570vh;background:#07121f;color:#fff}
 .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(#07121f99,#07121f00 26%,#07121f00 45%,#07121fe6)}
 .scene picture{position:absolute;inset:0;will-change:transform}
 .air::after{background:linear-gradient(#07121fd9,#07121f80 38%,#07121f00 62%,#07121f73)}
-.scene.air .say{bottom:auto;top:clamp(84px,12vh,130px)}.air .say h1{max-width:14ch}
+.scene.air .say{bottom:auto;top:clamp(98px,15vh,150px)}.air .say h1{max-width:14ch}
 .say{position:absolute;z-index:1;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(64px,11vh,120px)}
 .say h1,.say h2{font-size:clamp(40px,7.6vw,104px);line-height:.98;max-width:12ch}
 .say p{margin-top:16px;font-size:clamp(17px,1.7vw,21px);max-width:46ch}.say .btn{margin-top:22px}
 #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 nav{position:absolute;z-index:2;inset:0 0 auto;display:flex;gap:6px 28px;align-items:center;padding:18px max(5vw,16px)}
-nav b{font:700 23px "Zilla Slab",serif;margin-right:auto}nav a{color:#fff;font-weight:600;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.logo{display:inline-flex;align-items:center;gap:13px;color:inherit;text-decoration:none}.logo svg{width:58px;height:60px;flex:none}.logo span{display:grid;line-height:1}
+.logo b{font:700 29px/1 "Zilla Slab",serif;letter-spacing:-.01em}.logo i{display:flex;align-items:center;gap:9px;margin-top:7px;font:600 13px/1 Figtree,sans-serif;text-transform:uppercase;letter-spacing:.4em}.logo i::after{content:"";flex:1;height:2px;background:var(--log)}
+nav a{color:#fff;font-weight:600;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}nav .logo{margin-right:auto;padding:0}nav .logo:hover{text-decoration:none}
 nav .btn{color:var(--logink);padding:0 20px}
 #bar{position:absolute;z-index:2;left:0;bottom:0;height:5px;width:100%;background:var(--log);transform:scaleX(0);transform-origin:0 0}
 .cue{position:absolute;z-index:2;right:max(5vw,16px);bottom:22px;font-weight:600;font-size:15px}
-@media(max-width:760px){nav a:not(.btn){display:none}}
+@media(max-width:760px){nav a:not(.btn,.logo){display:none}nav{padding-top:12px}.logo svg{width:46px;height:48px}.logo b{font-size:23px}.logo i{font-size:11px;margin-top:5px}.logo{gap:10px}nav .btn{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){header{height:auto}.stage{position:relative;height:auto}.scene{position:relative;height:90vh}.scene+.scene{opacity:1}#snow,#bar,.cue{display:none}}
 </style>
 <header id="film"><div class="stage">
 <div class="scene air"><picture><source media="(max-aspect-ratio:1/1)" srcset="aerial_phone.jpg"><img id="air" src="aerial.jpg" alt="The house from above in snow, with skiers on the open slope right beside it" fetchpriority="high" style="object-position:16% 72%"></picture><div class="say"><h1>Wake up on the mountain</h1><p>A private log house on the slope in Vernon, New Jersey. Ski out the door in winter, golf minutes away in summer. Up to 8 guests, about an hour from Manhattan.</p></div></div>
 <div class="scene"><img src="hero.jpg" alt="The log cabin in snow, with the ski slope behind it" style="object-position:46% 60%"><div class="say"><h2>Your door opens onto the run</h2><p>Click in on the patio and you’re skiing.</p></div></div>
 <div class="scene"><img src="windows.jpg" alt="Living room with tall windows facing the slope"><div class="say"><h2>Watch the runs from the couch</h2><p>Cathedral ceiling, stone fireplace, and the hill in every big window.</p></div></div>
-<div class="scene"><img src="hottub.jpg" alt="Snowy patio with the hot tub, fire pit seating, and skiers on the slope behind" style="object-position:40% 50%"><div class="say"><h2>Hot tub and fire pit, right at the slope</h2><p>Room for six in the tub, with the runs in full view.</p></div></div>
+<div class="scene"><img src="hottub.jpg" alt="Snowy patio with the hot tub, fire pit seating, and skiers on the slope behind" style="object-position:40% 50%"><div class="say"><h2>Hot tub, slopeside</h2><p>Room for six in the tub, and a fire pit for everyone else.</p></div></div>
 <div class="scene"><img src="night.jpg" alt="The cabin lit up at night" style="object-position:52% 60%"><div class="say"><h2>Stay the night</h2><p>Three bedrooms, each with its own full bath.</p><a class="btn" href="#dates">Check dates</a></div></div>
 <canvas id="snow" aria-hidden="true"></canvas>
-<nav><b>Great Gorge Lodge</b><a href="#map">Trail map</a><a href="#house">The house</a><a href="#golf">Golf</a><a href="#know">Good to know</a><a class="btn" href="#dates">Check dates</a></nav>
+<nav><a class="logo" href="#film" aria-label="Great Gorge Lodge, back to top"><svg viewBox="0 0 64 66" aria-hidden="true"><path d="M5 37 32 8l27 29" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="square"/><path d="M43 9h7v11l-7-7.500z" fill="currentColor"/><path d="M30.600 25.500V45H19.500V36.600A11.100 11.100 0 0 1 30.600 25.500zM33.400 25.500V45h11.100v-8.400A11.100 11.100 0 0 0 33.400 25.500z" fill="#f0a04b"/><path d="M3 57.500C17 47.500 31 60.500 61 49.500" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/><path d="M14 61.500C28 57 42 62.500 61 56.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg><span><b>Great Gorge</b><i>Lodge</i></span></a><a href="#map">Trail map</a><a href="#house">The house</a><a href="#golf">Golf</a><a href="#know">Good to know</a><a class="btn" href="#dates">Check dates</a></nav>
 <span class="cue" id="cue">Scroll to fly in</span><div id="bar"></div></div></header>
 
 <style>
@@ -211,7 +213,7 @@ footer{position:relative;background:#0a0705;color:#fff}footer div{padding:24px m
 <details><summary>Is this a hotel?</summary><p>No. It's a private log house. Your group has the whole place, and nobody else is there.</p></details>
 <details><summary>How far is it from the city?</summary><p>About an hour from Manhattan, depending on traffic. There's a large driveway with free parking.</p></details>
 </div></section>
-<footer><div><h2>Come stay at Great Gorge Lodge</h2><a class="btn" href="#dates">Check dates</a><p style="flex-basis:100%;font-size:14px;color:#cdd6df">Great Gorge Lodge is a private vacation home in Vernon, New Jersey. It is not part of Mountain Creek Resort, Great Gorge Golf Club, or Crystal Springs Resort.</p></div></footer>
+<footer><div><a class="logo" href="#film" aria-label="Great Gorge Lodge, back to top"><svg viewBox="0 0 64 66" aria-hidden="true"><path d="M5 37 32 8l27 29" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="square"/><path d="M43 9h7v11l-7-7.500z" fill="currentColor"/><path d="M30.600 25.500V45H19.500V36.600A11.100 11.100 0 0 1 30.600 25.500zM33.400 25.500V45h11.100v-8.400A11.100 11.100 0 0 0 33.400 25.500z" fill="#f0a04b"/><path d="M3 57.500C17 47.500 31 60.500 61 49.500" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/><path d="M14 61.500C28 57 42 62.500 61 56.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg><span><b>Great Gorge</b><i>Lodge</i></span></a><a class="btn" href="#dates">Check dates</a><p style="flex-basis:100%;font-size:14px;color:#cdd6df">Great Gorge Lodge is a private vacation home in Vernon, New Jersey. It is not part of Mountain Creek Resort, Great Gorge Golf Club, or Crystal Springs Resort.</p></div></footer>
 
 <script>
 {
