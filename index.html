@@ -45,8 +45,8 @@ header{position:relative;height:570vh;background:#07121f;color:#fff}
 .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(#07121f99,#07121f00 26%,#07121f00 45%,#07121fe6)}
 .scene picture{position:absolute;inset:0;will-change:transform}
-.air::after{background:linear-gradient(#07121fd9,#07121f80 38%,#07121f00 62%,#07121f73)}
-.air .say strong{display:block;text-wrap:balance;font-size:1.22em;line-height:1.3;margin-bottom:10px;color:#ffc27d}.scene.air .say{bottom:auto;top:clamp(98px,15vh,150px)}.air .say h1{max-width:14ch}
+.air::after{background:linear-gradient(#07121f99,#07121f00 24%,#07121f00 34%,#07121fd9 78%,#07121fe6)}@media(min-aspect-ratio:1/1){.air::after{background:linear-gradient(#07121f99,#07121f00 22%),linear-gradient(#07121f00 60%,#07121f80),radial-gradient(95% 95% at 0 100%,#07121fe6 20%,#07121f8c 52%,#07121f00 76%)}}.scene.air .say h1{font-size:clamp(40px,5.6vw,78px)}.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;background:#4d6f8f url(slopes.jpg) 30% 50%/cover}@media(max-aspect-ratio:1/1){.scene video{background-image:url(slopes_phone.jpg);object-position:50% 50%;background-position:50%}}.pz{position:absolute;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:#07121fb3;color:#fff;display:grid;place-items:center;cursor:pointer}.pz:hover{background:var(--log);color:var(--logink)}.pz svg{width:18px;height:18px}.pz .pl,.pz.off .pa{display:none}.pz.off .pl{display:block}.stage .pz{right:max(5vw,16px);bottom:54px}
+.air .say strong{display:block;text-wrap:balance;font-size:1.22em;line-height:1.3;margin-bottom:10px;color:#ffc27d}.scene.air .say{bottom:clamp(44px,7vh,76px)}@media(max-width:760px){.scene.air .say{bottom:104px}}.air .say h1{max-width:14ch}
 .say{position:absolute;z-index:1;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(64px,11vh,120px)}
 .say h1,.say h2{font-size:clamp(40px,7.6vw,104px);line-height:.98;max-width:12ch}
 .say p{margin-top:16px;font-size:clamp(17px,1.7vw,21px);max-width:46ch}.say .btn{margin-top:22px}
@@ -59,14 +59,14 @@ header{position:relative;height:570vh;background:#07121f;color:#fff}
 @media(prefers-reduced-motion:reduce){header{height:auto}.stage{position:relative;height:auto}.scene{position:relative;height:90vh}.scene+.scene{opacity:1}#snow,#bar,.cue{display:none}}
 </style>
 <header id="film"><div class="stage">
-<div class="scene air"><picture><source media="(max-aspect-ratio:1/1)" srcset="aerial_phone.jpg"><img id="air" src="aerial.jpg" alt="The house from above in snow, with skiers on the open slope right beside it" fetchpriority="high" style="object-position:16% 72%"></picture><div class="say"><h1>Wake up on the mountain</h1><p><strong>New Jersey’s most premier and unique ski in, ski out experience.</strong> A private log house right on the slope in Vernon. Ski out the door in winter, golf minutes away in summer. Up to 8 guests, about an hour from Manhattan.</p></div></div>
+<div class="scene air"><video id="air" class="vid" muted loop playsinline preload="none" aria-label="Snowboarders riding past the house, then the lift and the runs at Mountain Creek"></video><div class="say"><h1>Wake up on the mountain</h1><p><strong>New Jersey’s most premier and unique ski in, ski out experience.</strong> A private log house right on the slope in Vernon. Ski out the door in winter, golf minutes away in summer. Up to 8 guests, about an hour from Manhattan.</p></div></div>
 <div class="scene"><img src="hero.jpg" alt="The log cabin in snow, with the ski slope behind it" style="object-position:46% 60%"><div class="say"><h2>Your door opens onto the run</h2><p>Click in on the patio and you’re skiing.</p></div></div>
 <div class="scene"><img src="windows.jpg" alt="Living room with tall windows facing the slope"><div class="say"><h2>Watch the runs from the couch</h2><p>Cathedral ceiling, stone fireplace, and the hill in every big window.</p></div></div>
 <div class="scene"><img src="hottub.jpg" alt="Snowy patio with the hot tub, fire pit seating, and skiers on the slope behind" style="object-position:40% 50%"><div class="say"><h2>Hot tub, slopeside</h2><p>Room for six in the tub, and a fire pit for everyone else.</p></div></div>
 <div class="scene"><img src="night.jpg" alt="The cabin lit up at night" style="object-position:52% 60%"><div class="say"><h2>Stay the night</h2><p>Three bedrooms, each with its own full bath.</p><a class="btn" href="#dates">Check dates</a></div></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 
-<span class="cue" id="cue">Scroll to fly in</span><div id="bar"></div></div></header>
+<span class="cue" id="cue">Scroll to come inside</span><button class="pz" data-v="air" aria-label="Pause video"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="pa" d="M3 2h4v14H3zM11 2h4v14h-4z"/><path class="pl" d="M4 1.500 16 9 4 16.500z"/></svg></button><div id="bar"></div></div></header>
 
 <style>
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -114,6 +114,21 @@ header{position:relative;height:570vh;background:#07121f;color:#fff}
 <ul class="key"><li><i style="background:#ef7d1a"></i>Freestyle terrain</li><li><i style="background:#58aef0"></i>Blue</li><li><i style="background:#0b1118;box-shadow:0 0 0 1px #ffffff99"></i>Black</li><li><i style="background:#e33a48"></i>Lift</li><li><i style="background:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 10px)"></i>One way home from the top</li></ul>
 <div class="how"><div><h3>Out the door</h3><p>Ski down Bakersfield and Cloud 9 to South Base. Both chairs start there.</p></div><div><h3>Up top</h3><p>South Peak Express climbs to the terrain parks. Bear Peak Express serves blue and black runs.</p></div><div><h3>Home for lunch</h3><p>From South Peak, follow Canyon to Giant Steps to Bakersfield. The house is at the edge of the run.</p></div></div>
 <p class="fine">Bakersfield is freestyle terrain, so expect jumps and features some days. New to skiing? The learning area is at Vernon Peak, a short drive away. Runs and lifts open as conditions allow; check the <a href="https://mountaincreek.com/skiing-riding/mountain-report/snow-overview/" target="_blank" rel="noopener">snow report</a> and the resort’s <a href="https://www.mountaincreek.com/mountain-info/trail-map" target="_blank" rel="noopener">official trail map</a>. Our map is an illustration, not for navigation. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p></div></section>
+<style>
+.dark{position:relative;background:#0a0b10;color:#fff;overflow:hidden}.dark video{display:block;width:100%;height:min(88vh,56.25vw);object-fit:cover;background:#0a0b10 url(nightrun.jpg) 50%/cover}.dark::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0b1000 45%,#0a0b10e0);pointer-events:none}
+.dark .txt{position:absolute;z-index:1;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(24px,5vw,60px);max-width:1240px;margin:auto}.dark h2{font-size:clamp(34px,5.4vw,72px);max-width:14ch}.dark p{margin-top:12px;font-size:clamp(16px,1.5vw,19px);max-width:52ch}.dark a{color:#ffc27d}.dark .pz{right:max(5vw,16px);top:20px}
+@media(max-width:760px){.dark video{height:62vw}.dark::after{display:none}.dark .txt{position:static;padding:22px 16px 34px}}
+</style>
+<section class="dark" id="night"><video id="nv" class="vid" muted loop playsinline preload="none" aria-label="The house and the lit slopes at night, with skiers and snowboarders on the run"></video><button class="pz" data-v="nv" aria-label="Pause video"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="pa" d="M3 2h4v14H3zM11 2h4v14h-4z"/><path class="pl" d="M4 1.500 16 9 4 16.500z"/></svg></button><div class="txt"><h2>Then the lights come on</h2><p>Mountain Creek lights its trails for night skiing, and from the patio you’re looking right at them. Take a few more laps after dinner, or watch from the fire pit. Check <a href="https://mountaincreek.com/skiing-riding/mountain-report/snow-overview/" target="_blank" rel="noopener">tonight’s hours</a> first.</p></div></section>
+<script>
+{const V={air:matchMedia('(max-aspect-ratio:1/1)').matches?'slopes_phone.mp4':'slopes.mp4',nv:'nightrun.mp4'},calm=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+document.querySelectorAll('.vid').forEach(v=>{const b=document.querySelector('.pz[data-v="'+v.id+'"]');let user=calm,see=false;v.muted=true;
+ const go=()=>{if(see&&!user&&!document.hidden){if(!v.src)v.src=V[v.id];v.play().catch(()=>{})}else v.pause()};
+ const ui=()=>{b.classList.toggle('off',v.paused);b.setAttribute('aria-label',v.paused?'Play video':'Pause video')};v.onplay=v.onpause=ui;ui();
+ b.onclick=()=>{user=!v.paused;see=true;go()};new IntersectionObserver(e=>{see=e[0].isIntersecting;go()},{rootMargin:'100px'}).observe(v);document.addEventListener('visibilitychange',go)});
+ const z=document.querySelector('.stage .pz'),f=document.getElementById('film');if(!calm)addEventListener('scroll',()=>{z.style.display=scrollY>innerHeight*.5?'none':''},{passive:true})}
+</script>
+
 <script>
 {const p=document.getElementById('home'),k=document.getElementById('skier'),L=p.getTotalLength(),still=matchMedia('(prefers-reduced-motion:reduce)');let on=false,t0=0;
 const go=t=>{if(!on||still.matches)return;t0=t0||t;const u=((t-t0)%9000)/7600,q=p.getPointAtLength(L*Math.min(1,u)),w=Math.min(1,u)<1?Math.sin(t/170)*5:0;k.setAttribute('cx',q.x+w);k.setAttribute('cy',q.y);requestAnimationFrame(go)};
@@ -297,13 +312,9 @@ footer{position:relative;background:#0a0705;color:#fff}footer div{padding:24px m
 const $=i=>document.getElementById(i);
 const film=$('film'),sc=[...film.querySelectorAll('.scene')],still=matchMedia('(prefers-reduced-motion:reduce)').matches,lim=x=>Math.max(0,Math.min(1,x));
 let seen=true;
-function fly(e,p){const m=$('air'),w=e.clientWidth,g=e.clientHeight,n=m.naturalWidth,q=m.naturalHeight;if(!n)return;
- const s=Math.max(w/n,g/q),f=n/q<1?.476:.26,hx=(w-n*s)*.16+n*s*f,hy=(g-q*s)*.72+q*s*.67,u=lim(p/.7),z=1+1.5*u*u*(3-2*u),k=u*u*(3-2*u);
- e.style.transformOrigin=`${hx}px ${hy}px`;e.style.transform=`translate(${((w/2-hx)*k*.6).toFixed(1)}px,${((g/2-hy)*k*.6).toFixed(1)}px) scale(${z.toFixed(4)})`}
-$('air').onload=()=>roll();
 function roll(){if(still)return;const p=lim(-film.getBoundingClientRect().top/(film.offsetHeight-innerHeight))*(sc.length-1);
  sc.forEach((e,i)=>{const o=i?lim((p-i+.65)/.3):1,t=lim(2-Math.abs(p-i)*4.2),y=e.querySelector('.say');e.style.opacity=o;e.style.visibility=o&&p-i<1?'visible':'hidden';
-  if(!i)fly(e.firstElementChild,p);else e.firstElementChild.style.transform=`scale(${(1.03+.07*Math.max(-1,p-i)+.07).toFixed(4)})`;y.style.opacity=t;y.style.visibility=t?'inherit':'hidden';y.style.transform=`translateY(${((i-p)*70).toFixed(1)}px)`});
+  e.firstElementChild.style.transform=`scale(${(1.03+.07*Math.max(-1,p-i)+.07).toFixed(4)})`;y.style.opacity=t;y.style.visibility=t?'inherit':'hidden';y.style.transform=`translateY(${((i-p)*70).toFixed(1)}px)`});
  $('bar').style.transform=`scaleX(${p/(sc.length-1)})`;$('cue').style.opacity=lim(1-p*3)}
 addEventListener('scroll',roll,{passive:true});addEventListener('resize',roll);roll();
 if(!still){const c=$('snow'),x=c.getContext('2d');let W,H,run=false,last=0;
