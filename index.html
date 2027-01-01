@@ -79,6 +79,106 @@ header{position:relative;height:460vh;background:#07121f;color:#fff}
 <p>“Will certainly be back to ski or golf again.” Jack, Airbnb guest, September 2026</p></div></section>
 
 <style>
+#ski{position:relative;height:560vh;background:#0c1c2e;color:#fff}
+#ski .stage{background:#9db6d2}#ski canvas,#ski .tub{position:absolute;inset:0;width:100%;height:100%}
+#ski .tub{object-fit:cover;object-position:40% 50%;opacity:0}
+#ski .shade{position:absolute;inset:0;background:linear-gradient(#07121f80,#07121f00 22%),radial-gradient(85% 90% at 0 100%,#07121fe6 12%,#07121f99 42%,#07121f00 74%)}
+#ski .say{opacity:0;visibility:hidden}#ski .say:first-of-type{opacity:1;visibility:visible}
+#ski .say h2{font-size:clamp(40px,6.4vw,92px);max-width:9ch}#ski .say p{max-width:32ch}
+#ski .still{display:none}
+@media(min-aspect-ratio:1/1){#ski .say.up{top:clamp(92px,15vh,150px);bottom:auto}}#ski .shade.hi{opacity:0;background:radial-gradient(80% 85% at 0 0,#07121fe6 10%,#07121f8c 45%,#07121f00 74%)}@media(max-aspect-ratio:1/1){#ski .shade.hi{display:none}}
+@media(max-aspect-ratio:1/1){#ski .say{top:96px;bottom:auto}#ski .shade{background:linear-gradient(#07121feb,#07121fbf 26%,#07121f00 50%)}#ski .say h2{max-width:11ch}}
+@media(prefers-reduced-motion:reduce){#ski{height:auto}#ski .stage{height:90vh}#ski canvas{display:none}#ski .still{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 100%}}
+</style>
+<section id="ski" aria-label="Ski home to the house"><div class="stage">
+<img class="still" src="hill.jpg" alt="" loading="lazy"><canvas id="skic" role="img" aria-label="Drone photo of the run above Great Gorge Lodge. A skier in an orange jacket comes down the hill and stops at the patio."></canvas>
+<img class="tub" id="skit" src="hottub.jpg" alt="The patio with the hot tub and fire pit, and skiers on the slope behind"><div class="shade" id="skl"></div><div class="shade hi" id="skh"></div>
+<div class="say"><h2>One last run</h2><p>Bakersfield comes down the hill right above the house.</p></div>
+<div class="say"><h2>Skip the parking lot</h2><p>No shuttle, and no hauling boots across a street.</p></div>
+<div class="say up"><h2>That’s your house</h2><p>Turn off the run and you’re at the patio.</p></div>
+<div class="say"><h2>Skis off, hot tub on</h2><p>Room for six, with the slope still in view.</p><a class="btn" href="#dates">Check dates</a></div>
+</div></section>
+<script>
+{
+const box=document.getElementById('ski'),c=document.getElementById('skic'),x=c.getContext('2d'),tub=document.getElementById('skit'),lo=document.getElementById('skl'),hi=document.getElementById('skh'),says=[...box.querySelectorAll('.say')];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,W=2560,H=1165,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
+const rnd=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)};
+// the way home, in photo pixels
+const K=[[1040,178],[985,235],[1000,290],[925,345],[775,395],[715,455],[800,520],[960,560],[985,625],[930,700],[965,770],[1052,832],[1070,905],[1040,972],[1022,996]];
+const P=[];
+for(let i=0;i<K.length-1;i++){const a=K[i-1]||K[i],b=K[i],d=K[i+1],e=K[i+2]||d;for(let j=0;j<40;j++){const t=j/40,f=k=>.5*(2*b[k]+(d[k]-a[k])*t+(2*a[k]-5*b[k]+4*d[k]-e[k])*t*t+(3*b[k]-a[k]-3*d[k]+e[k])*t*t*t);P.push([f(0),f(1)])}}
+P.push(K[K.length-1]);
+// even spacing, allowing for distance
+const size=y=>mix(40,68,cl((y-178)/818)),D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])/size(P[i][1]));
+const L=D[D.length-1],at=s=>{const d=cl(s)*L;let i=1;while(i<D.length-1&&D[i]<d)i++;const t=(d-D[i-1])/(D[i]-D[i-1]||1);return[mix(P[i-1][0],P[i][0],t),mix(P[i-1][1],P[i][1],t)]};
+const N=420,Q=[...Array(N+1)].map((_,i)=>at(i/N));
+const ang=s=>{const a=at(s-.012),b=at(s+.012);return Math.atan2((b[1]-a[1])*1.5,b[0]-a[0])};
+const AN=Q.map((_,i)=>ang(i/N)+1.571);
+const img=new Image();let ready=false;img.onload=()=>{ready=true;wake()};img.src='hill.jpg';
+let vw=1,vh=1,dp=1,cur=0,run=false,seen=false,last=0;
+const fl=[...Array(70)].map((_,i)=>({x:rnd(i),y:rnd(i+99),r:.8+rnd(i+300)**2*3,s:rnd(i+500)*6.3}));
+const poly=(f,...p)=>{x.fillStyle=f;x.beginPath();p.forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0],q[1]));x.closePath();x.fill()};
+const limb=(col,w,...p)=>{x.strokeStyle=col;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();p.forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0],q[1]));x.stroke()};
+function skier(px,py,h,a,lean,stop){
+ const ux=Math.cos(a),dir=ux>=0?1:-1,side=Math.abs(ux);
+ x.save();x.translate(px,py);x.scale(h/100,h/100);
+ // shadow lies on the snow, away from the sun
+ x.save();x.transform(1,0,-.95,.34,0,0);x.globalAlpha=.3;x.fillStyle='#23426b';x.beginPath();x.ellipse(0,-46,15,46,0,0,6.3);x.fill();x.restore();
+ // skis
+ const sk=mix(Math.atan2(Math.sin(a)*.55,ux),Math.PI*.12,stop);
+ for(const o of[-7,7]){x.save();x.translate(o,o*.25);x.rotate(sk);limb('#1a2b40',5.2,[-34,0],[36,0],[43,-3]);limb('#f4f7fb',2,[-31,-1],[35,-1]);x.restore()}
+ const r=lean*.42;x.rotate(r);
+ const k=mix(1,.35,stop),bend=10*k;
+ // legs
+ limb('#16283d',11,[-7,-3],[-9+dir*bend*.7*side,-22],[-5,-41+bend*.4]);limb('#1f3853',11,[7,-3],[9+dir*bend*side,-21],[5,-41+bend*.4]);
+ limb('#0b1420',10,[-7,-1],[-7.5,-7]);limb('#0b1420',10,[7,-1],[7.5,-7]);
+ x.save();x.translate(0,-40+bend*.5);x.rotate(dir*side*.34*k-r*.55);
+ // far arm and pole
+ const A=(s,cA,cB)=>{const hx=s*23+dir*side*9,hy=-10;limb('#3a4a5c',1.8,[hx,hy],[hx+s*9-dir*side*22,30]);limb(cA,8.5,[s*11,-28],[s*20,-18],[hx,hy]);x.fillStyle=cB;x.beginPath();x.arc(hx,hy,4.6,0,6.3);x.fill()};
+ A(-dir,'#c76a18','#0b1420');
+ // jacket
+ x.fillStyle='#f08a24';x.beginPath();x.moveTo(-10,3);x.quadraticCurveTo(-15,-16,-14,-30);x.quadraticCurveTo(0,-39,14,-30);x.quadraticCurveTo(15,-16,10,3);x.quadraticCurveTo(0,7,-10,3);x.fill();
+ x.save();x.clip();x.fillStyle='#c76a18';x.fillRect(-20,-40,13,50);x.fillStyle='#ffb566';x.fillRect(9,-40,10,50);x.fillStyle='#fff';x.fillRect(-20,-17,40,4);x.restore();
+ A(dir,'#f08a24','#16283d');
+ // head
+ x.fillStyle='#0c1c2e';x.beginPath();x.arc(dir*side*2,-43,10,0,6.3);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(dir*side*2,-44.5,10,Math.PI,0);x.lineTo(dir*side*2+9,-41);x.lineTo(dir*side*2-9,-41);x.fill();
+ x.fillStyle='#14263a';x.beginPath();x.ellipse(dir*side*4.5,-42,7.4,3.8,0,0,6.3);x.fill();x.fillStyle='#ffb566';x.beginPath();x.ellipse(dir*side*5,-42.4,5.6,2.3,0,0,6.3);x.fill();
+ x.restore();x.restore();
+}
+function draw(p,now){
+ const tall=vh>vw,ar=vw/vh,s=cl((p-.05)/.67),e=s<.9?s:.9+.1*(1-(1-(s-.9)/.1)**2),pos=at(e),h=size(pos[1]);
+ // camera: whole hill, then close on the skier, then the house
+ const full=Math.min(H,W/ar),zin=ss(.02,.17,p),home=ss(.56,.77,p);
+ let fh=mix(full,tall?620:mix(430,640,e),zin);fh=mix(fh,tall?930:Math.min(640,1180/ar),home);
+ const f0=[tall?900:1180,full/2],off=tall?[0,-.02]:[-.14,.02],fs=[pos[0]+off[0]*fh*ar,pos[1]+off[1]*fh];
+ const hm=tall?[852,H]:[560,H],cx=mix(mix(f0[0],fs[0],zin),hm[0],home),cy=mix(mix(f0[1],fs[1],zin),hm[1],home),fw=fh*ar;
+ const X=cl(cx-fw/2,0,W-fw),Y=cl(cy-fh/2,0,H-fh),k=vh/fh;
+ x.setTransform(dp,0,0,dp,0,0);x.drawImage(img,X,Y,fw,fh,0,0,vw,vh);
+ x.setTransform(dp*k,0,0,dp*k,-X*k*dp,-Y*k*dp);
+ const n=Math.round(e*N),a=ang(e),b=ang(e+.03),z=ang(e-.03);let t=b-z;t=Math.atan2(Math.sin(t),Math.cos(t));
+ const stop=ss(.93,1,e),lean=cl(-t*.75*Math.sign(Math.sin(a)||1),-1,1)*(1-stop);
+ // two tracks in the snow
+ for(const o of[-1,1])for(const[q,col,w]of[[1.3,'#ffffffb0',.05],[0,'#4b76a8a8',.045]]){x.strokeStyle=col;x.lineCap='butt';for(let i=0;i<n;i+=6){const m=Math.min(n,i+6),g=size(Q[i][1]);x.lineWidth=g*w;x.beginPath();for(let j=i;j<=m;j++){const u=AN[j],d=size(Q[j][1])*.07*o;x[j===i?'moveTo':'lineTo'](Q[j][0]+Math.cos(u)*d,Q[j][1]+Math.sin(u)*d*.6+q)}x.stroke()}}
+ // spray
+ const pow=(Math.abs(lean)*.9+.12)*(1-stop)+(stop>0&&stop<1?.9:0);
+ if(s>0&&s<1)for(let i=0;i<46;i++){const g=rnd(i+Math.floor(e*260)*.5),j=Math.max(0,n-Math.floor(g*9)),q=Q[j],u=rnd(i*3.3+e*40);x.globalAlpha=(1-g)*.75*pow;x.fillStyle='#fff';x.beginPath();x.arc(q[0]-Math.sign(lean||1)*(u*.55+g*.3)*h*pow,q[1]-rnd(i+7)*h*.42*pow*(.4+g),h*(.02+.05*rnd(i+50)),0,6.3);x.fill()}
+ x.globalAlpha=1;skier(pos[0],pos[1],h,a,lean,stop);
+ x.setTransform(dp,0,0,dp,0,0);x.fillStyle='#fff';
+ for(const f of fl){x.globalAlpha=.3+f.r*.14;const fx=((f.x+.02*Math.sin(now/1500+f.s))%1)*vw,fy=((f.y+now/1000*(.03+f.r*.026)+p*f.r*.5)%1)*vh;x.beginPath();x.arc(fx,fy,f.r,0,6.3);x.fill()}
+ x.globalAlpha=1;
+}
+const T=[[-1,.19],[.24,.49],[.58,.8],[.87,2]];
+function words(p){says.forEach((e,i)=>{const[a,b]=T[i],o=Math.min(a<0?1:ss(a,a+.045,p),b>1?1:1-ss(b-.045,b,p));e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden';e.style.transform=`translateY(${((1-o)*(p>(a+b)/2?-26:26)).toFixed(1)}px)`});
+ const u=vw>vh?ss(.52,.6,p)*(1-ss(.8,.87,p)):0;hi.style.opacity=u;lo.style.opacity=1-u;const t=ss(.8,.88,p);tub.style.opacity=t;tub.style.transform=`scale(${(1.1-.08*cl((p-.8)/.2)).toFixed(4)})`}
+const goal=()=>cl(-box.getBoundingClientRect().top/(box.offsetHeight-innerHeight));
+function frame(now){if(!seen||document.hidden){run=false;return}const dt=Math.min(.05,(now-last)/1000);last=now;const g=goal();cur+=(g-cur)*(1-Math.exp(-dt*7));if(Math.abs(g-cur)<.0002)cur=g;if(ready&&cur<.9)draw(cur,now);words(cur);requestAnimationFrame(frame)}
+function wake(){if(!run&&seen&&!calm){run=true;last=performance.now();requestAnimationFrame(frame)}}
+function fit(){vw=c.clientWidth;vh=c.clientHeight;dp=Math.min(devicePixelRatio||1,2);c.width=vw*dp;c.height=vh*dp;if(ready&&vw)draw(cur,0)}
+if(calm){says.forEach((e,i)=>{e.style.opacity=i===2?1:0;e.style.visibility=i===2?'visible':'hidden'})}
+else{fit();addEventListener('resize',fit);cur=goal();new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!run)cur=goal();wake()}).observe(box);document.addEventListener('visibilitychange',wake)}
+}
+</script>
+<style>
 .above .head{max-width:62ch;margin-bottom:24px}.above .head p{margin-top:12px;font-size:18px}
 .above figure{margin:0;position:relative}.above img{display:block;width:100%;height:auto;border-radius:4px}
 .tag{position:absolute;transform:translate(-50%,-100%);background:var(--log);color:var(--logink);font-weight:700;padding:6px 12px;border-radius:4px;white-space:nowrap}
@@ -87,7 +187,6 @@ header{position:relative;height:460vh;background:#07121f;color:#fff}
 @media(max-width:760px){.above .aer{margin:0 -16px}.aer video{border-radius:0}.above .aer img{border-radius:0}.three{grid-template-columns:minmax(0,1fr)}.tag{font-size:13px;padding:3px 8px}}
 </style>
 <section class="band above" id="above"><div class="in"><div class="head"><h2>The run goes right past the house</h2><p>There’s no street or parking lot between you and the skiing. Your door opens onto the snow: click in on the patio and go.</p></div>
-<figure class="aer"><video id="air" class="vid" muted loop playsinline preload="none" aria-label="Snowboarders riding past the house, then the lift and the runs at Mountain Creek"></video><button class="pz" data-v="air" aria-label="Pause video"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="pa" d="M3 2h4v14H3zM11 2h4v14h-4z"/><path class="pl" d="M4 1.500 16 9 4 16.500z"/></svg></button></figure>
 <div class="three"><figure><img src="drive.jpg" loading="lazy" alt="Front of the log house with snow on the roof, stone walls, a paved driveway, and the slope behind"><figcaption>The front door, with the hill right behind it</figcaption></figure><figure><img src="patioair.jpg" loading="lazy" alt="Drone view of the house and paver patio with snowboarders passing on the run"><figcaption>The patio, a few steps from the run</figcaption></figure><figure><img src="sunset.jpg" loading="lazy" alt="Low sun over the slope, seen from beside the house in deep snow"><figcaption>Late sun over the slope, from the side of the house</figcaption></figure></div></div></section>
 <style>
 .where{background:var(--sky);color:#fff}.where .btn.alt{color:#fff}
